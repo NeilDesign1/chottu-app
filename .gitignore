@@ -1,0 +1,12 @@
+# Xcode / build artifacts
+build_out/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+.build/
+
+# xcodegen-generated project (regenerate with `xcodegen generate`)
+Chottu.xcodeproj/
+
+# macOS
+.DS_Store
