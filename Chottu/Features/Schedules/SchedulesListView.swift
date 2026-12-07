@@ -6,7 +6,7 @@ import SwiftUI
 /// screen hosts all three segments.
 struct SchedulesListView: View {
     @State private var schedules: [Schedule] = Schedule.sample
-    var onCreateSchedule: () -> Void = {}
+    @State private var showCreateSchedule = false
 
     var body: some View {
         ZStack(alignment: .bottomTrailing) {
@@ -27,7 +27,7 @@ struct SchedulesListView: View {
             }
             .scrollEdgeEffectStyle(.soft, for: .bottom)
 
-            Button(action: onCreateSchedule) {
+            Button { showCreateSchedule = true } label: {
                 Image(systemName: "plus")
                     .font(.body.weight(.semibold))
                     .frame(width: 44, height: 44)
@@ -39,6 +39,15 @@ struct SchedulesListView: View {
             .padding(.bottom, 16)
         }
         .background(Color(.systemBackground))
+        .sheet(isPresented: $showCreateSchedule) {
+            CreateScheduleSheetView(
+                onCancel: { showCreateSchedule = false },
+                onCreate: { instructions, repeatOption, time, notify in
+                    schedules.insert(Schedule.from(instructions: instructions, repeatOption: repeatOption, time: time, notify: notify), at: 0)
+                    showCreateSchedule = false
+                }
+            )
+        }
     }
 }
 

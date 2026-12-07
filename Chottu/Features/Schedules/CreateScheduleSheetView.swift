@@ -10,15 +10,15 @@ struct CreateScheduleSheetView: View {
     @State private var notifyWhenItRuns = true
 
     var onCancel: () -> Void = {}
-    var onCreate: () -> Void = {}
+    var onCreate: (_ instructions: String, _ repeatOption: String, _ time: Date, _ notify: Bool) -> Void = { _, _, _, _ in }
 
     private let repeatOptions = ["Once", "Daily", "Weekdays", "Weekly"]
 
     var body: some View {
         NavigationStack {
             List {
-                Section("What should Chottu schedule do?") {
-                    TextField("e.g. Every morning at 7 AM, send me a weather summary…", text: $instructions, axis: .vertical)
+                Section("What should Chottu Schedule do?") {
+                    TextField("Every morning at 7:00 AM, send me a short weather summary for Mumbai — today's conditions, the high and low, and the chance of rain.", text: $instructions, axis: .vertical)
                         .font(.body)
                         .lineLimit(3...8)
                 }
@@ -51,9 +51,12 @@ struct CreateScheduleSheetView: View {
                     .accessibilityLabel("Close")
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Create", action: onCreate)
-                        .buttonStyle(.glassProminent)
-                        .disabled(instructions.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                    Button("Create") {
+                        onCreate(instructions, repeatOption, time, notifyWhenItRuns)
+                    }
+                    .buttonStyle(.glassProminent)
+                    .tint(ChottuColor.accentBlue)
+                    .disabled(instructions.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 }
             }
         }
